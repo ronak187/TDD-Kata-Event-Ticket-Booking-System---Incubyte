@@ -4,6 +4,7 @@ from fastapi.responses import JSONResponse
 
 from app.api.routes import auth, events, bookings
 from app.core.errors import DomainError
+from app.core.config import settings
 
 app = FastAPI(title="Event Ticket Booking API")
 app.include_router(auth.router)
@@ -14,8 +15,8 @@ app.include_router(bookings.router)
 # Allow React frontend to communicate with backend
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
-    allow_credentials=True,
+    allow_origins=[o.strip() for o in settings.cors_origins.split(",") if o.strip()],
+    allow_credentials=False,  # the token travels in the Authorization header, not cookies
     allow_methods=["*"],
     allow_headers=["*"],
 )
