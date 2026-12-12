@@ -9,6 +9,12 @@ from sqlalchemy.orm import Session
 from app.core.errors import DuplicateEventCode, EventHasBookings
 from app.models.event import Event
 
+UNIQUE_VIOLATION = "23505"
+FOREIGN_KEY_VIOLATION = "23503"
+
+
+def _sqlstate(error: IntegrityError) -> str | None:
+    return getattr(error.orig, "sqlstate", None)
 
 @dataclass
 class EventFilters:
@@ -51,9 +57,24 @@ class EventRepository:
         self.db.delete(event)
         try:
             self.db.commit()
-        except IntegrityError:  # bookings.event_id foreign key (RESTRICT)
+        except IntegrityError as error:
             self.db.rollback()
-            raise EventHasBookings()
+            if _sqlstate(error) == FOREIGN_KEY_VIOLATION:  # bookings.event_id (RESTRICT)
+                raise EventHasBookings() from error
+            raise
+
+    def _commit(self, event: Event) -> Event:
+        try:
+            self.db.commit()
+        except IntegrityError as error:
+            self.db.rollback()
+            # Only a UNIQUE violation means "duplicate code". CHECK or NOT NULL failures
+            # are bugs elsewhere and must surface as such, not as a misleading 409.
+            if _sqlstate(error) == UNIQUE_VIOLATION:
+                raise DuplicateEventCode() from error
+            raise
+        self.db.refresh(event)
+        return event
 
     def list_upcoming(self, now: datetime) -> list[Event]:
         stmt = select(Event).where(Event.starts_at > now).order_by(Event.starts_at, Event.id)
@@ -76,17 +97,6 @@ class EventRepository:
         if filters.max_price is not None:
             stmt = stmt.where(Event.price <= filters.max_price)
         return list(self.db.scalars(stmt.order_by(Event.starts_at, Event.id)))
-
-    def _commit(self, event: Event) -> Event:
-        try:
-            self.db.commit()
-        except IntegrityError:
-            # Two requests used the same code at the same moment; the UNIQUE
-            # constraint is the source of truth, the service check is just a fast path.
-            self.db.rollback()
-            raise DuplicateEventCode()
-        self.db.refresh(event)
-        return event
     
     
     ## For Bookings
