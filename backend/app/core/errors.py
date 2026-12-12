@@ -26,3 +26,23 @@ class InvalidToken(DomainError):
 class Forbidden(DomainError):
     status_code = 403
     message = "You do not have permission to perform this action"
+    
+    
+## Event Exceptions 
+class EventNotFound(DomainError):
+    status_code = 404
+    message = "Event not found"
+
+
+class DuplicateEventCode(DomainError):
+    status_code = 409
+    message = "An event with this code already exists"
+
+
+class InvalidSearchFilter(DomainError):
+    status_code = 400
+    message = "Invalid search filter"
+
+class InvalidEventDates(DomainError):
+    status_code = 422
+    message = "Event end time must be after its start time"

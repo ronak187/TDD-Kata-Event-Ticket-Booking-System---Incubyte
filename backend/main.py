@@ -2,11 +2,12 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api.routes import auth
+from app.api.routes import auth, events
 from app.core.errors import DomainError
 
 app = FastAPI(title="Event Ticket Booking API")
 app.include_router(auth.router)
+app.include_router(events.router)
 
 
 # Allow React frontend to communicate with backend

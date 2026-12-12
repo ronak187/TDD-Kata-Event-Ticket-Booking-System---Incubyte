@@ -33,3 +33,14 @@ def require_admin(user: User = Depends(get_current_user)) -> User:
     if user.role != UserRole.ADMIN:
         raise Forbidden("Admin access required")
     return user
+
+
+
+## Events
+
+from app.repositories.event_repo import EventRepository
+from app.services.event_service import EventService
+
+
+def get_event_service(db: Session = Depends(get_db)) -> EventService:
+    return EventService(EventRepository(db))
