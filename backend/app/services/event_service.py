@@ -3,7 +3,7 @@ from decimal import Decimal
 from typing import Callable
 
 from app.core.errors import (
-    DuplicateEventCode, EventNotFound, InvalidEventDates, InvalidSearchFilter,
+    DuplicateEventCode, EventNotFound, InvalidEventDates, InvalidSearchFilter, InvalidSeatCount
 )
 from app.models.event import Event
 from app.repositories.event_repo import EventFilters, EventRepository
@@ -87,6 +87,15 @@ class EventService:
 
     def _get_or_raise(self, event_id: int) -> Event:
         event = self.events.get(event_id)
+        if event is None:
+            raise EventNotFound()
+        return event
+    
+    
+    def add_seats(self, event_id: int, seats: int) -> Event:
+        if isinstance(seats, bool) or not isinstance(seats, int) or seats < 1:
+            raise InvalidSeatCount()
+        event = self.events.add_seats(event_id, seats)
         if event is None:
             raise EventNotFound()
         return event

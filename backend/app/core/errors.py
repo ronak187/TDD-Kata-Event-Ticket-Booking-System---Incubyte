@@ -46,3 +46,49 @@ class InvalidSearchFilter(DomainError):
 class InvalidEventDates(DomainError):
     status_code = 422
     message = "Event end time must be after its start time"
+    
+    
+## Bookings
+class InvalidTicketCount(DomainError):
+    status_code = 422
+    message = "Tickets must be a whole number of at least 1"
+
+
+class InvalidSeatCount(DomainError):
+    status_code = 422
+    message = "Seats must be a whole number of at least 1"
+
+
+class InsufficientSeats(DomainError):
+    status_code = 409
+
+    def __init__(self, available: int):
+        super().__init__(
+            "This event is sold out" if available == 0 else f"Only {available} seat(s) available"
+        )
+        self.available = available
+
+
+class EventAlreadyStarted(DomainError):
+    status_code = 409
+    message = "This event has already started"
+
+
+class BookingNotFound(DomainError):
+    status_code = 404
+    message = "Booking not found"
+
+
+class BookingAlreadyCancelled(DomainError):
+    status_code = 409
+    message = "This booking has already been cancelled"
+
+
+class CancellationWindowClosed(DomainError):
+    status_code = 409
+    message = "Bookings cannot be cancelled after the event has started"
+
+
+class EventHasBookings(DomainError):
+    status_code = 409
+    message = "This event has bookings and cannot be deleted"

@@ -77,3 +77,6 @@ class EventResponse(BaseModel):
     updated_at: AwareDatetime
 
     model_config = {"from_attributes": True}
+    
+class AddSeatsRequest(BaseModel):
+    seats: int = Field(strict=True, ge=1, le=1_000_000)

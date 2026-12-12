@@ -44,3 +44,13 @@ from app.services.event_service import EventService
 
 def get_event_service(db: Session = Depends(get_db)) -> EventService:
     return EventService(EventRepository(db))
+
+
+## Bookings
+
+from app.repositories.booking_repo import BookingRepository
+from app.services.booking_service import BookingService
+
+
+def get_booking_service(db: Session = Depends(get_db)) -> BookingService:
+    return BookingService(BookingRepository(db), EventRepository(db))

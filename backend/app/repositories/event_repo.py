@@ -2,11 +2,11 @@ from dataclasses import dataclass
 from datetime import datetime
 from decimal import Decimal
 
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.core.errors import DuplicateEventCode
+from app.core.errors import DuplicateEventCode, EventHasBookings
 from app.models.event import Event
 
 
@@ -33,8 +33,9 @@ class EventRepository:
     def __init__(self, db: Session):
         self.db = db
 
-    def get(self, event_id: int) -> Event | None:
-        return self.db.get(Event, event_id)
+    def get(self, event_id: int, *, refresh: bool = False) -> Event | None:
+        # refresh=True re-reads the row instead of trusting the session's cached copy.
+        return self.db.get(Event, event_id, populate_existing=refresh)
 
     def get_by_code(self, code: str) -> Event | None:
         return self.db.scalar(select(Event).where(Event.code == code))
@@ -48,7 +49,11 @@ class EventRepository:
 
     def delete(self, event: Event) -> None:
         self.db.delete(event)
-        self.db.commit()
+        try:
+            self.db.commit()
+        except IntegrityError:  # bookings.event_id foreign key (RESTRICT)
+            self.db.rollback()
+            raise EventHasBookings()
 
     def list_upcoming(self, now: datetime) -> list[Event]:
         stmt = select(Event).where(Event.starts_at > now).order_by(Event.starts_at, Event.id)
@@ -82,3 +87,56 @@ class EventRepository:
             raise DuplicateEventCode()
         self.db.refresh(event)
         return event
+    
+    
+    ## For Bookings
+    
+    def reserve_seats(self, event_id: int, tickets: int, now: datetime) -> Decimal | None:
+        """Atomically take seats. NOT committed: the caller commits together with the booking.
+
+        One UPDATE checks availability AND start time AND decrements, so two people
+        racing for the last seats can't both succeed. Returns the ticket price read in
+        the same statement (the price snapshot), or None if nothing was reserved.
+        """
+        stmt = (
+            update(Event)
+            .where(Event.id == event_id, Event.seats_available >= tickets, Event.starts_at > now)
+            .values(seats_available=Event.seats_available - tickets)
+            .returning(Event.price)
+            .execution_options(synchronize_session=False)
+        )
+        price = self.db.execute(stmt).scalar_one_or_none()
+        if price is not None:
+            self._refresh(event_id)
+        return price
+
+    def release_seats(self, event_id: int, tickets: int) -> None:
+        """Atomically return seats (cancellation). NOT committed, same as reserve_seats."""
+        self.db.execute(
+            update(Event)
+            .where(Event.id == event_id)
+            .values(seats_available=Event.seats_available + tickets)
+            .execution_options(synchronize_session=False)
+        )
+        self._refresh(event_id)
+
+    def add_seats(self, event_id: int, seats: int) -> Event | None:
+        """Atomically add seats and commit. Returns the updated event, or None if not found."""
+        updated_id = self.db.execute(
+            update(Event)
+            .where(Event.id == event_id)
+            .values(seats_available=Event.seats_available + seats)
+            .returning(Event.id)
+            .execution_options(synchronize_session=False)
+        ).scalar_one_or_none()
+        if updated_id is None:
+            return None
+        self.db.commit()
+        self._refresh(event_id)
+        return self.db.get(Event, event_id)
+
+    def _refresh(self, event_id: int) -> None:
+        """Bulk UPDATEs bypass the ORM, so reload the cached object to avoid stale seats."""
+        event = self.db.get(Event, event_id)
+        if event is not None:
+            self.db.refresh(event)    

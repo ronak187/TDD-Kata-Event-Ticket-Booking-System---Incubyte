@@ -4,7 +4,7 @@ from decimal import Decimal
 from fastapi import APIRouter, Depends, Query, status
 
 from app.api.deps import get_current_user, get_event_service, require_admin
-from app.schemas.event import EventCreate, EventResponse, EventUpdate
+from app.schemas.event import EventCreate, EventResponse, EventUpdate, AddSeatsRequest
 from app.services.event_service import EventService
 
 # Router-level dependency: EVERY events endpoint needs a valid token.
@@ -60,3 +60,11 @@ def update_event(
 )
 def delete_event(event_id: int, service: EventService = Depends(get_event_service)) -> None:
     service.delete_event(event_id)
+    
+@router.post(
+    "/{event_id}/add-seats", response_model=EventResponse, dependencies=[Depends(require_admin)]
+)
+def add_seats(
+    event_id: int, body: AddSeatsRequest, service: EventService = Depends(get_event_service)
+):
+    return service.add_seats(event_id, body.seats)
