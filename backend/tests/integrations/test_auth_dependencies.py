@@ -14,6 +14,7 @@ from main import domain_error_handler
 from app.models.user import User, UserRole
 
 
+
 @pytest.fixture
 def protected_client(db_session):
     app = FastAPI()

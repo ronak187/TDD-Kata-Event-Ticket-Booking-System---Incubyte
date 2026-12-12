@@ -44,3 +44,53 @@ def client(db_session):
     with TestClient(app) as test_client:
         yield test_client
     app.dependency_overrides.clear()
+    
+from datetime import datetime, timedelta, timezone
+from decimal import Decimal
+from itertools import count
+
+from app.core.security import create_access_token
+from app.models.event import Event
+from app.models.user import User, UserRole
+
+_ids = count(1)
+
+
+@pytest.fixture
+def make_user(db_session):
+    """Factory: committed user (the commit only releases the test's savepoint)."""
+    def _make(role=UserRole.USER):
+        n = next(_ids)
+        user = User(
+            name=f"User {n}", email=f"user{n}@example.com",
+            password_hash="not-a-real-hash", role=role,
+        )
+        db_session.add(user)
+        db_session.commit()
+        return user
+    return _make
+
+
+@pytest.fixture
+def make_event(db_session):
+    """Factory: upcoming event by default (30 days ahead, 10 seats, price 500.00)."""
+    def _make(**overrides):
+        n = next(_ids)
+        data = dict(
+            code=f"EVT-{n}", name="Rock Night", venue="City Arena", category="concert",
+            starts_at=datetime.now(timezone.utc) + timedelta(days=30),
+            price=Decimal("500.00"), seats_available=10,
+        )
+        data.update(overrides)
+        event = Event(**data)
+        db_session.add(event)
+        db_session.commit()
+        return event
+    return _make
+
+
+@pytest.fixture
+def auth_headers():
+    def _headers(user):
+        return {"Authorization": f"Bearer {create_access_token(user.id, user.role.value)}"}
+    return _headers
