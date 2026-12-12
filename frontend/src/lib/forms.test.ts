@@ -25,3 +25,16 @@ describe('applyApiErrors', () => {
         expect(applyApiErrors<Values>(new Error('boom'), vi.fn(), fields)).toMatch(/something went wrong/i)
     })
 })
+
+import { getInitials } from './format'
+
+describe('getInitials', () => {
+    it.each([
+        ['Asha Rao', 'AR'],
+        ['madonna', 'M'],
+        ['Mary Jane Watson', 'MW'],
+        ['   ', '?'],
+    ])('turns "%s" into "%s"', (name, initials) => {
+        expect(getInitials(name)).toBe(initials)
+    })
+})
