@@ -11,9 +11,9 @@ export function PagePlaceholder({ title, description }: Props) {
             <h1 className="text-3xl font-extrabold">{title}</h1>
             <p className="mx-auto mt-2 max-w-md text-muted">{description}</p>
             {/* Design-token check: delete once real pages exist. */}
-            <div className="mt-6 flex flex-wrap justify-center gap-2">
+            <div className="glass animate-fade-up rounded-card p-10 text-center">
                 <Button>Primary</Button>
-                <Button variant="accent">Accent</Button>
+                <Button variant="brand">Accent</Button>
                 <Button variant="secondary">Secondary</Button>
                 <Button variant="ghost">Ghost</Button>
                 <Button variant="danger">Danger</Button>

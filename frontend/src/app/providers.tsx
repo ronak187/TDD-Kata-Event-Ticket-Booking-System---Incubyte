@@ -1,22 +1,28 @@
 import type { ReactNode } from 'react'
-import { QueryClientProvider } from '@tanstack/react-query'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Toaster } from 'sonner'
-import { queryClient } from './query-client.ts'
-import { ThemeProvider } from './theme/ThemeProvider'
-import { useTheme } from './theme/theme-context'
+import { ApiError } from '@/api/errors'
+import { AuthProvider } from '@/features/auth/AuthProvider'
 
-function ThemedToaster() {
-    const { theme } = useTheme()
-    return <Toaster theme={theme} position="top-right" richColors closeButton />
-}
+export const queryClient = new QueryClient({
+    defaultOptions: {
+        queries: {
+            staleTime: 30_000,
+            refetchOnWindowFocus: false,
+            // Never retry client errors (400-499); retry network/server hiccups twice.
+            retry: (failureCount, error) =>
+                !(error instanceof ApiError && error.status >= 400 && error.status < 500) && failureCount < 2,
+        },
+    },
+})
 
 export function AppProviders({ children }: { children: ReactNode }) {
     return (
         <QueryClientProvider client={queryClient}>
-            <ThemeProvider>
+            <AuthProvider>
                 {children}
-                <ThemedToaster />
-            </ThemeProvider>
+                <Toaster theme="dark" position="top-right" richColors closeButton />
+            </AuthProvider>
         </QueryClientProvider>
     )
 }

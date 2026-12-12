@@ -3,11 +3,13 @@ import { Loader2 } from 'lucide-react'
 import { cn } from '@/lib/cn'
 
 const variants = {
-    primary: 'bg-brand-600 text-white shadow-sm hover:bg-brand-700',
-    accent: 'bg-accent-500 text-white shadow-sm hover:bg-accent-600',
-    secondary: 'border border-border bg-surface text-foreground hover:bg-surface-muted',
-    ghost: 'text-foreground hover:bg-surface-muted',
-    danger: 'bg-danger text-white hover:opacity-90',
+    // Gold is reserved for the main action on a screen.
+    primary:
+        'bg-linear-to-b from-accent-300 to-accent-500 text-[#1b1407] shadow-gold hover:brightness-110 active:brightness-95',
+    brand: 'bg-brand-600 text-white hover:bg-brand-500',
+    secondary: 'glass text-foreground hover:bg-white/10',
+    ghost: 'text-foreground hover:bg-white/10',
+    danger: 'border border-danger/40 bg-danger/15 text-danger hover:bg-danger/25',
 }
 
 const sizes = {
@@ -38,8 +40,8 @@ export function Button({
             disabled={disabled || loading}
             aria-busy={loading || undefined}
             className={cn(
-                'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-colors',
-                'disabled:cursor-not-allowed disabled:opacity-50',
+                'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition',
+                'disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none',
                 variants[variant],
                 sizes[size],
                 className,

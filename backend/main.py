@@ -15,7 +15,7 @@ app.include_router(bookings.router)
 # Allow React frontend to communicate with backend
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[o.strip() for o in settings.cors_origins.split(",") if o.strip()],
+    allow_origins=[o.strip() for o in settings.default_cors_origins.split(",") if o.strip()],
     allow_credentials=False,  # the token travels in the Authorization header, not cookies
     allow_methods=["*"],
     allow_headers=["*"],
