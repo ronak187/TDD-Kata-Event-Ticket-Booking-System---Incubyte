@@ -6,8 +6,6 @@ A full-stack event ticket booking platform, built for the **Incubyte TDD Kata**.
   <img src="screenshots/Screenshot (87).png" alt="Eventide events dashboard" width="900" />
 </p>
 
-<!-- TODO: add the screenshots listed in the "Screenshots" section, then delete this comment. -->
-
 ---
 
 ## Table of contents
