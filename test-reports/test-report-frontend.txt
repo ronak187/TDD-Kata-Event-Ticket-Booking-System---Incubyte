@@ -1,0 +1,269 @@
+﻿Generated 2026-12-13 20.46 at commit 4389a84
+
+ RUN  v5.1.2 D:/Codes/projects/TDD-Kata-Event-Ticket-Booking-System---Incubyte/frontend
+      Coverage enabled with v8
+
+ ✓ src/api/errors.test.ts > parseErrorBody > uses a string detail from a domain error as the message 54ms
+ ✓ src/api/errors.test.ts > parseErrorBody > maps FastAPI validation errors to field errors 2ms
+ ✓ src/api/errors.test.ts > parseErrorBody > keeps model-level errors under _form and strips the pydantic prefix 1ms
+ ✓ src/api/errors.test.ts > parseErrorBody > keeps only the first message per field 0ms
+ ✓ src/api/errors.test.ts > parseErrorBody > falls back to friendly messages when the body has no detail 2ms
+ ✓ src/api/http.test.ts > request > sends the bearer token on authenticated requests 41ms
+ ✓ src/api/http.test.ts > request > does not send the token when auth is false 13ms
+ ✓ src/api/http.test.ts > request > builds the query string and skips empty values but keeps zero 19ms
+ ✓ src/lib/forms.test.ts > applyApiErrors > puts backend field errors on the matching inputs and returns no form message 22ms
+ ✓ src/lib/forms.test.ts > applyApiErrors > returns the message when no field matches 8ms
+ ✓ src/lib/forms.test.ts > applyApiErrors > returns a generic message for unexpected errors 2ms
+ ✓ src/lib/forms.test.ts > getInitials > turns "Asha Rao" into "AR" 2ms
+ ✓ src/lib/forms.test.ts > getInitials > turns "madonna" into "M" 0ms
+ ✓ src/lib/forms.test.ts > getInitials > turns "Mary Jane Watson" into "MW" 0ms
+ ✓ src/lib/forms.test.ts > getInitials > turns "   " into "?" 0ms
+ ✓ src/api/http.test.ts > request > returns undefined for 204 responses 32ms
+ ✓ src/api/http.test.ts > request > throws an ApiError carrying the backend message 4ms
+ ✓ src/api/http.test.ts > request > notifies the session handler on 401 for authenticated requests 8ms
+ ✓ src/api/http.test.ts > request > does not log the user out when login itself returns 401 11ms
+ ✓ src/api/http.test.ts > request > turns network failures into a friendly ApiError with status 0 4ms
+ ✓ src/features/auth/schemas.test.ts > loginSchema > accepts valid credentials and trims the email 52ms
+ ✓ src/features/auth/schemas.test.ts > loginSchema > requires both fields 7ms
+ ✓ src/features/auth/schemas.test.ts > loginSchema > rejects a malformed email 3ms
+ ✓ src/features/auth/schemas.test.ts > registerSchema > accepts a valid registration 7ms
+ ✓ src/features/auth/schemas.test.ts > registerSchema > rejects a blank name and a name over 100 characters 26ms
+ ✓ src/features/auth/schemas.test.ts > registerSchema > rejects passwords shorter than 8 characters 7ms
+ ✓ src/features/auth/schemas.test.ts > registerSchema > accepts exactly 72 bytes and rejects more 12ms
+ ✓ src/features/auth/schemas.test.ts > registerSchema > counts bytes, not characters, for non-ASCII passwords 3ms
+ ✓ src/features/auth/schemas.test.ts > registerSchema > requires the confirmation to match, reporting it on the confirm field 9ms
+ ✓ src/features/auth/AuthProvider.test.tsx > AuthProvider > starts signed out when nothing is stored 100ms
+ ✓ src/features/auth/AuthProvider.test.tsx > AuthProvider > restores a saved session 15ms
+ ✓ src/features/auth/AuthProvider.test.tsx > AuthProvider > ignores and clears an expired saved session 25ms
+ ✓ src/features/auth/AuthProvider.test.tsx > AuthProvider > stores the token and user after login 69ms
+ ✓ src/features/auth/AuthProvider.test.tsx > AuthProvider > exposes the admin role after an admin logs in 29ms
+ ✓ src/features/auth/AuthProvider.test.tsx > AuthProvider > stays signed out and rethrows when login fails 42ms
+ ✓ src/features/auth/AuthProvider.test.tsx > AuthProvider > signs the new user in automatically after registering 32ms
+ ✓ src/features/auth/AuthProvider.test.tsx > AuthProvider > reports false when the account is created but automatic sign-in fails 6ms
+ ✓ src/features/auth/AuthProvider.test.tsx > AuthProvider > rethrows registration errors such as a duplicate email 45ms
+ ✓ src/features/auth/AuthProvider.test.tsx > AuthProvider > clears the session and cached data on logout 11ms
+ ✓ src/features/auth/AuthProvider.test.tsx > AuthProvider > signs out when the API reports an invalid session 11ms
+ ✓ src/features/auth/AuthProvider.test.tsx > AuthProvider > signs out automatically when the token expires 23ms
+ ✓ src/components/ui/Button.test.tsx > Button > renders an enabled button and handles clicks 734ms
+ ✓ src/components/ui/Button.test.tsx > Button > does not fire clicks when disabled 88ms
+ ✓ src/components/ui/Button.test.tsx > Button > is disabled and marked busy while loading 135ms
+ ✓ src/components/ui/Button.test.tsx > Button > defaults to type="button" so it never submits a form by accident 12ms
+ ✓ src/lib/jwt.test.ts > jwt helpers > reads the expiry in milliseconds 9ms
+ ✓ src/lib/jwt.test.ts > jwt helpers > treats a future token as valid and a past token as expired 2ms
+ ✓ src/lib/jwt.test.ts > jwt helpers > treats unreadable tokens as expired 4ms
+ ✓ src/lib/jwt.test.ts > jwt helpers > treats a token without an expiry claim as expired 1ms
+ ✓ src/lib/passwordStrength.test.ts > getPasswordStrength > shows nothing for an empty password 10ms
+ ✓ src/lib/passwordStrength.test.ts > getPasswordStrength > flags passwords under 8 characters 1ms
+ ✓ src/lib/passwordStrength.test.ts > getPasswordStrength > rates abcdefgh as 1 1ms
+ ✓ src/lib/passwordStrength.test.ts > getPasswordStrength > rates abcdefg1 as 2 1ms
+ ✓ src/lib/passwordStrength.test.ts > getPasswordStrength > rates Abcdefg1 as 3 0ms
+ ✓ src/lib/passwordStrength.test.ts > getPasswordStrength > rates Correct-Horse-Battery9 as 4 0ms
+ ✓ src/lib/format.test.ts > getInitials > turns "Asha Rao" into "AR" 13ms
+ ✓ src/lib/format.test.ts > getInitials > turns "madonna" into "M" 2ms
+ ✓ src/lib/format.test.ts > getInitials > turns "Mary Jane Watson" into "MW" 1ms
+ ✓ src/lib/format.test.ts > getInitials > turns "   " into "?" 0ms
+ ✓ src/lib/redirect.test.ts > safeRedirectPath > allows same-site paths, including query strings 20ms
+ ✓ src/lib/redirect.test.ts > safeRedirectPath > falls back for unsafe value https://evil.example 1ms
+ ✓ src/lib/redirect.test.ts > safeRedirectPath > falls back for unsafe value //evil.example 0ms
+ ✓ src/lib/redirect.test.ts > safeRedirectPath > falls back for unsafe value /\evil.example 0ms
+ ✓ src/lib/redirect.test.ts > safeRedirectPath > falls back for unsafe value bookings 0ms
+ ✓ src/lib/redirect.test.ts > safeRedirectPath > falls back for unsafe value 42 0ms
+ ✓ src/lib/redirect.test.ts > safeRedirectPath > falls back for unsafe value null 0ms
+ ✓ src/lib/redirect.test.ts > safeRedirectPath > falls back for unsafe value undefined 0ms
+ ✓ src/lib/redirect.test.ts > safeRedirectPath > never sends a signed-in user back to the auth pages 1ms
+ ✓ src/lib/redirect.test.ts > safeRedirectPath > supports a custom fallback 3ms
+ ✓ src/features/auth/auth-flow.test.tsx > route protection > sends a signed-out visitor to the sign-in page 441ms
+node.exe : stderr | src/features/auth/auth-flow.test.tsx > route protection > takes the visitor to the page 
+they wanted after signing in
+At line:1 char:1
++ & "D:\program_files/node.exe" "C:\Users\vkg36\AppData\Roaming\npm/nod ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (stderr | src/fe...fter signing in:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Query data cannot be undefined. Please make sure to return a value other than undefined from your query 
+function. Affected query key: ["bookings","mine"]
+
+stderr | src/features/auth/auth-flow.test.tsx > route protection > sends signed-in users away from the sign-in 
+page
+Query data cannot be undefined. Please make sure to return a value other than undefined from your query 
+function. Affected query key: ["events",{}]
+
+stderr | src/features/auth/auth-flow.test.tsx > route protection > lets admins into the admin area and shows 
+the Admin link
+Query data cannot be undefined. Please make sure to return a value other than undefined from your query 
+function. Affected query key: ["admin","stats",30]
+Query data cannot be undefined. Please make sure to return a value other than undefined from your query 
+function. Affected query key: ["events","admin"]
+
+ ✓ src/features/auth/auth-flow.test.tsx > route protection > takes the visitor to the page they wanted after signing in 609ms
+ ✓ src/features/auth/auth-flow.test.tsx > route protection > sends signed-in users away from the sign-in page 71ms
+ ✓ src/features/auth/auth-flow.test.tsx > route protection > keeps regular users out of the admin area 21ms
+stderr | src/features/auth/auth-flow.test.tsx > route protection > hides the Admin link from regular users
+Query data cannot be undefined. Please make sure to return a value other than undefined from your query 
+function. Affected query key: ["events",{}]
+
+ ✓ src/features/auth/auth-flow.test.tsx > route protection > lets admins into the admin area and shows the Admin link 58ms
+ ✓ src/features/auth/auth-flow.test.tsx > route protection > hides the Admin link from regular users 49ms
+ ✓ src/features/auth/auth-flow.test.tsx > route protection > shows a 404 page for unknown routes 12ms
+stderr | src/features/auth/auth-flow.test.tsx > login > signs in and lands on the events page
+Query data cannot be undefined. Please make sure to return a value other than undefined from your query 
+function. Affected query key: ["events",{}]
+
+ ✓ src/features/auth/auth-flow.test.tsx > login > signs in and lands on the events page 473ms
+ ✓ src/features/auth/auth-flow.test.tsx > login > validates before calling the API 113ms
+ ✓ src/features/auth/auth-flow.test.tsx > login > shows the server message and stays on the page when credentials are wrong 526ms
+ ✓ src/features/auth/auth-flow.test.tsx > login > can reveal the password 99ms
+stderr | src/features/auth/auth-flow.test.tsx > register > creates the account, signs in and lands on the 
+events page
+Query data cannot be undefined. Please make sure to return a value other than undefined from your query 
+function. Affected query key: ["events",{}]
+
+ ✓ src/features/auth/auth-flow.test.tsx > register > creates the account, signs in and lands on the events page 933ms
+stderr | src/features/auth/auth-flow.test.tsx > register > does not send the password confirmation to the API
+Query data cannot be undefined. Please make sure to return a value other than undefined from your query 
+function. Affected query key: ["events",{}]
+
+ ✓ src/features/auth/auth-flow.test.tsx > register > does not send the password confirmation to the API 890ms
+ ✓ src/features/auth/auth-flow.test.tsx > register > blocks mismatched passwords before calling the API 856ms
+ ✓ src/features/auth/auth-flow.test.tsx > register > shows a duplicate email on the email field 898ms
+ ✓ src/features/auth/auth-flow.test.tsx > register > maps backend validation errors onto the fields 918ms
+ ✓ src/features/auth/auth-flow.test.tsx > register > sends the user to sign in if the account was created but automatic sign-in failed 896ms
+stderr | src/features/auth/auth-flow.test.tsx > signing out > signs out from the account menu and returns to 
+the sign-in page
+Query data cannot be undefined. Please make sure to return a value other than undefined from your query 
+function. Affected query key: ["events",{}]
+
+ ✓ src/features/auth/auth-flow.test.tsx > register > shows the password strength while typing 443ms
+stderr | src/features/auth/auth-flow.test.tsx > signing out > shows the signed-in user in the account menu
+Query data cannot be undefined. Please make sure to return a value other than undefined from your query 
+function. Affected query key: ["events",{}]
+
+ ✓ src/features/auth/auth-flow.test.tsx > signing out > signs out from the account menu and returns to the sign-in page 338ms
+ ✓ src/features/auth/auth-flow.test.tsx > signing out > shows the signed-in user in the account menu 149ms
+
+ Test Files  11 passed (11)
+      Tests  89 passed (89)
+   Start at  20:46:41
+   Duration  22.57s (environment 45%, import 17%, tests 16%, setup 12%, transform 9%, worker 2%)
+
+Environment  jsdom was created 11 times · 31.12s total, 45% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   51.84 |    37.74 |   38.61 |    54.8 |                   
+ api               |   75.86 |    88.67 |      50 |   75.32 |                   
+  auth.api.ts      |       0 |      100 |       0 |       0 | 4-9               
+  bookings.api.ts  |       0 |      100 |       0 |       0 | 4-10              
+  errors.ts        |     100 |    84.21 |     100 |     100 | 40,44,51          
+  events.api.ts    |       0 |      100 |       0 |       0 | 4-18              
+  http.ts          |   92.59 |    90.62 |   66.66 |     100 | 4,44              
+  session.ts       |      88 |      100 |    90.9 |    87.5 | 12,43,48          
+  stats.api.ts     |       0 |      100 |       0 |       0 | 4-5               
+ app               |    37.5 |        0 |      25 |    37.5 |                   
+  NotFoundPage.tsx |     100 |      100 |     100 |     100 |                   
+  providers.tsx    |       0 |        0 |       0 |       0 | 7-20              
+  query-client.ts  |       0 |        0 |       0 |       0 | 4-11              
+  router.tsx       |     100 |      100 |     100 |     100 |                   
+ app/layouts       |     100 |      100 |     100 |     100 |                   
+  AppLayout.tsx    |     100 |      100 |     100 |     100 |                   
+  AuthLayout.tsx   |     100 |      100 |     100 |     100 |                   
+ components        |     100 |    66.66 |     100 |     100 |                   
+  Logo.tsx         |     100 |    66.66 |     100 |     100 | 16                
+ components/decor  |     100 |      100 |     100 |     100 |                   
+  ...tBackdrop.tsx |     100 |      100 |     100 |     100 |                   
+ components/ui     |      76 |       80 |   57.14 |      75 |                   
+  Button.tsx       |     100 |      100 |     100 |     100 |                   
+  Dialog.tsx       |     100 |      100 |     100 |     100 |                   
+  Drawer.tsx       |       0 |        0 |       0 |       0 | 17                
+  EmptyState.tsx   |     100 |      100 |     100 |     100 |                   
+  FormAlert.tsx    |     100 |      100 |     100 |     100 |                   
+  IconButton.tsx   |       0 |        0 |       0 |       0 | 11                
+  Input.tsx        |     100 |      100 |     100 |     100 |                   
+  ...aceholder.tsx |       0 |      100 |       0 |       0 | 9                 
+  ...edControl.tsx |       0 |        0 |       0 |       0 | 11-18             
+  Select.tsx       |     100 |      100 |     100 |     100 |                   
+  Skeleton.tsx     |     100 |      100 |     100 |     100 |                   
+  TextField.tsx    |     100 |    92.85 |     100 |     100 | 43                
+ features/admin    |   28.72 |    12.16 |   15.15 |   34.72 |                   
+  ...ventsPage.tsx |   51.11 |    32.14 |   21.73 |   56.75 | ...,74-80,107-163 
+  eventForm.ts     |    8.16 |        0 |       0 |   11.42 | 21,33-115         
+ ...min/components |    8.13 |     5.47 |    8.33 |    7.31 |                   
+  ...atsDialog.tsx |    5.26 |     8.69 |   14.28 |    5.55 | 20-78             
+  ...entDialog.tsx |   14.28 |    16.66 |      20 |   14.28 | 19-71             
+  EventActions.tsx |       0 |      100 |       0 |       0 | 12-20             
+  ...ormDrawer.tsx |    9.09 |     2.38 |   11.11 |    7.14 | 32,43-189         
+  EventsTable.tsx  |      10 |        0 |       0 |   11.11 | 16,29-122         
+  ...eSkeleton.tsx |       0 |      100 |       0 |       0 | 4-7               
+ ...ents/analytics |   21.73 |     1.47 |    8.82 |   24.56 |                   
+  ...nOverview.tsx |   57.14 |     7.14 |      60 |   53.84 | 29-46             
+  ...rendChart.tsx |    6.25 |        0 |       0 |    9.09 | 25-76             
+  ...cityWatch.tsx |   16.66 |        0 |       0 |   16.66 | 16-36             
+  ...enueChart.tsx |       0 |        0 |       0 |       0 | 9-45              
+  ChartCard.tsx    |       0 |        0 |       0 |       0 | 13-28             
+  ChartTooltip.tsx |       0 |        0 |       0 |       0 | 17-24             
+  KpiCard.tsx      |       0 |        0 |       0 |       0 | 11                
+  ...entsChart.tsx |    12.5 |        0 |       0 |   16.66 | 11-44             
+  chartTheme.ts    |   36.36 |        0 |       0 |   44.44 | 20-24             
+ ...es/admin/hooks |   21.05 |      100 |   23.07 |   22.22 |                   
+  ...dminEvents.ts |     100 |      100 |     100 |     100 |                   
+  useAdminStats.ts |     100 |      100 |     100 |     100 |                   
+  ...tMutations.ts |       0 |      100 |       0 |       0 | 9-42              
+ features/auth     |   96.09 |       90 |     100 |     100 |                   
+  AuthProvider.tsx |   94.11 |       85 |     100 |     100 | 35,55-57          
+  LoginPage.tsx    |     100 |      100 |     100 |     100 |                   
+  ...wordField.tsx |     100 |      100 |     100 |     100 |                   
+  ...dStrength.tsx |     100 |      100 |     100 |     100 |                   
+  RegisterPage.tsx |     100 |      100 |     100 |     100 |                   
+  TicketMock.tsx   |     100 |      100 |     100 |     100 |                   
+  UserMenu.tsx     |   83.33 |       75 |     100 |     100 | 9                 
+  auth-context.ts  |      80 |       50 |     100 |     100 | 18                
+  route-guards.tsx |     100 |      100 |     100 |     100 |                   
+  schemas.ts       |     100 |      100 |     100 |     100 |                   
+ features/booking  |       4 |     4.34 |    8.33 |    4.16 |                   
+  ...ingDialog.tsx |    6.66 |     5.55 |      25 |    7.14 | 22-100            
+  ...ngSuccess.tsx |       0 |      100 |       0 |       0 | 13                
+  ...tyStepper.tsx |       0 |        0 |       0 |       0 | 13-33             
+  useBookEvent.ts  |       0 |      100 |       0 |       0 | 5-11              
+ features/bookings |   61.53 |       25 |   37.03 |   71.79 |                   
+  ...kingsPage.tsx |   74.19 |    32.14 |      50 |      76 | 65-67,83,122-149  
+  bookingGroups.ts |   42.85 |        0 |   18.18 |   64.28 | 7-16,40-41        
+ ...ngs/components |   13.79 |     2.12 |   15.38 |   14.28 |                   
+  BookingStats.tsx |       0 |        0 |       0 |       0 | 11-19             
+  ...ingDialog.tsx |    8.33 |     6.66 |      20 |    8.33 | 21-98             
+  TicketCard.tsx   |   15.38 |        0 |       0 |   16.66 | 22-139            
+  ...dSkeleton.tsx |     100 |      100 |     100 |     100 |                   
+ ...bookings/hooks |      20 |        0 |   14.28 |   22.22 |                   
+  ...celBooking.ts |       0 |        0 |       0 |       0 | 7-19              
+  useMyBookings.ts |     100 |      100 |     100 |     100 |                   
+ features/events   |   60.91 |    47.82 |   58.33 |      75 |                   
+  EventsPage.tsx   |      75 |    34.61 |    37.5 |   77.77 | 43,69-110         
+  filters.ts       |   56.71 |    53.03 |   68.75 |   73.91 | 60-71             
+ ...nts/components |   31.42 |    29.41 |   29.16 |   32.35 |                   
+  EventCard.tsx    |    12.5 |        0 |       0 |    12.5 | 22-90             
+  ...dSkeleton.tsx |     100 |      100 |     100 |     100 |                   
+  FilterBar.tsx    |      40 |    56.52 |   29.41 |    42.1 | 54,64-89,105-149  
+  SearchHero.tsx   |   33.33 |       50 |   33.33 |   33.33 | 32-42             
+  ...Indicator.tsx |       0 |        0 |       0 |       0 | 5-15              
+ ...s/events/hooks |    67.5 |     37.5 |   56.25 |   76.66 |                   
+  ...entFilters.ts |   66.66 |      100 |   42.85 |      75 | 15,21             
+  useEvents.ts     |     100 |       50 |     100 |     100 | 11                
+  ...ilterDraft.ts |    62.5 |    33.33 |   57.14 |   72.22 | 15-17,24-25       
+ lib               |   62.93 |    70.58 |   51.42 |   64.83 |                   
+  cn.ts            |     100 |      100 |     100 |     100 |                   
+  coverArt.ts      |   22.22 |        0 |       0 |      25 | 12-27             
+  datetime.ts      |   11.11 |        0 |       0 |    12.5 | 5-19              
+  eventStatus.ts   |      25 |        0 |       0 |      40 | 9-11              
+  format.ts        |    37.5 |       45 |   22.22 |   40.74 | 5-26,40-41,56-71  
+  forms.ts         |     100 |      100 |     100 |     100 |                   
+  jwt.ts           |     100 |      100 |     100 |     100 |                   
+  ...rdStrength.ts |     100 |      100 |     100 |     100 |                   
+  redirect.ts      |     100 |      100 |     100 |     100 |                   
+  ...uncedValue.ts |   85.71 |      100 |      75 |     100 |                   
+  useNow.ts        |    87.5 |      100 |      80 |     100 |                   
+  usePageTitle.ts  |     100 |      100 |     100 |     100 |                   
+-------------------|---------|----------|---------|---------|-------------------

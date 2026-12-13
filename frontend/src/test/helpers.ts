@@ -18,3 +18,18 @@ export function seedSession(user: User = testUser, expiresInSeconds = 3600): voi
     session.setToken(makeJwt(expiresInSeconds))
     session.setUser(user)
 }
+
+import type { AdminStats } from '@/api/types'
+
+export const emptyStats: AdminStats = {
+    generated_at: new Date().toISOString(),
+    days: 30,
+    totals: {
+        revenue: 0, tickets_sold: 0, confirmed_bookings: 0, cancelled_bookings: 0,
+        cancellation_rate: 0, upcoming_events: 0, seats_available: 0, sold_out_events: 0,
+    },
+    daily: [],
+    top_events: [],
+    revenue_by_category: [],
+    upcoming_capacity: [],
+}

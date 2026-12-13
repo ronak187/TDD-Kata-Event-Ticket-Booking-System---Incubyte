@@ -4,10 +4,31 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { authApi } from '@/api/auth.api'
 import { ApiError } from '@/api/errors'
 import { session } from '@/api/session'
-import { makeJwt, seedSession, testAdmin, testUser } from '@/test/helpers'
 import { renderApp } from '@/test/render'
 
+import { bookingsApi } from '@/api/bookings.api'
+import { eventsApi } from '@/api/events.api'
+import { statsApi } from '@/api/stats.api'
+import { emptyStats, makeJwt, seedSession, testAdmin, testUser } from '@/test/helpers'
+
 vi.mock('@/api/auth.api', () => ({ authApi: { login: vi.fn(), register: vi.fn() } }))
+vi.mock('@/api/events.api', () => ({
+    eventsApi: { list: vi.fn(), search: vi.fn(), create: vi.fn(), update: vi.fn(), remove: vi.fn(), addSeats: vi.fn() },
+}))
+vi.mock('@/api/bookings.api', () => ({ bookingsApi: { book: vi.fn(), mine: vi.fn(), cancel: vi.fn() } }))
+vi.mock('@/api/stats.api', () => ({ statsApi: { get: vi.fn() } }))
+
+beforeEach(() => {
+    localStorage.clear()
+    vi.resetAllMocks()
+    // The pages behind the guards load data; give them harmless empty answers.
+    vi.mocked(eventsApi.list).mockResolvedValue([])
+    vi.mocked(eventsApi.search).mockResolvedValue([])
+    vi.mocked(bookingsApi.mine).mockResolvedValue([])
+    vi.mocked(statsApi.get).mockResolvedValue(emptyStats)
+})
+
+const EVENTS_HEADING = /find your next/i
 
 const apiLogin = vi.mocked(authApi.login)
 const apiRegister = vi.mocked(authApi.register)
@@ -42,7 +63,7 @@ describe('route protection', () => {
     it('sends signed-in users away from the sign-in page', async () => {
         seedSession()
         renderApp('/login')
-        expect(await heading('Upcoming events')).toBeInTheDocument()
+        expect(await heading(EVENTS_HEADING)).toBeInTheDocument()
     })
 
     it('keeps regular users out of the admin area', async () => {
@@ -54,14 +75,14 @@ describe('route protection', () => {
     it('lets admins into the admin area and shows the Admin link', async () => {
         seedSession(testAdmin)
         renderApp('/admin/events')
-        expect(await heading('Manage events')).toBeInTheDocument()
+        expect(await heading('Admin dashboard')).toBeInTheDocument()
         expect(screen.getByRole('link', { name: 'Admin' })).toBeInTheDocument()
     })
 
     it('hides the Admin link from regular users', async () => {
         seedSession(testUser)
         renderApp('/')
-        await heading('Upcoming events')
+        await heading(EVENTS_HEADING)
         expect(screen.queryByRole('link', { name: 'Admin' })).not.toBeInTheDocument()
     })
 
@@ -76,7 +97,7 @@ describe('login', () => {
         apiLogin.mockResolvedValue({ access_token: makeJwt(), token_type: 'bearer', user: testUser })
         renderApp('/login')
         await fillLogin()
-        expect(await heading('Upcoming events')).toBeInTheDocument()
+        expect(await heading(EVENTS_HEADING)).toBeInTheDocument()
         expect(apiLogin).toHaveBeenCalledWith({ email: 'asha@example.com', password: 'StrongPass123' })
         expect(session.getToken()).toBeTruthy()
     })
@@ -121,7 +142,7 @@ describe('register', () => {
         apiLogin.mockResolvedValue({ access_token: makeJwt(), token_type: 'bearer', user: testUser })
         renderApp('/register')
         await fillRegister()
-        expect(await heading('Upcoming events')).toBeInTheDocument()
+        expect(await heading(EVENTS_HEADING)).toBeInTheDocument()
         expect(apiRegister).toHaveBeenCalledWith({
             name: 'Asha Rao',
             email: 'asha@example.com',
@@ -134,7 +155,7 @@ describe('register', () => {
         apiLogin.mockResolvedValue({ access_token: makeJwt(), token_type: 'bearer', user: testUser })
         renderApp('/register')
         await fillRegister()
-        await heading('Upcoming events')
+        await heading(EVENTS_HEADING)
         expect(apiRegister.mock.calls[0][0]).not.toHaveProperty('confirmPassword')
     })
 
@@ -182,7 +203,7 @@ describe('signing out', () => {
     it('signs out from the account menu and returns to the sign-in page', async () => {
         seedSession()
         renderApp('/')
-        await heading('Upcoming events')
+        await heading(EVENTS_HEADING)
         await userEvent.click(screen.getByRole('button', { name: /account menu/i }))
         await userEvent.click(await screen.findByRole('menuitem', { name: /sign out/i }))
         expect(await heading('Welcome back')).toBeInTheDocument()
