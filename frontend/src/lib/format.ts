@@ -50,3 +50,23 @@ export function getGreeting(now: Date = new Date()): string {
     if (hour < 17) return 'Good afternoon'
     return 'Good evening'
 }
+
+/** "₹1.2K" / "₹3.4L": short money for chart axes and KPI hints. */
+export function formatCompactMoney(amount: number): string {
+    return new Intl.NumberFormat(LOCALE, {
+        style: 'currency',
+        currency: CURRENCY,
+        notation: 'compact',
+        maximumFractionDigits: 1,
+    }).format(amount)
+}
+
+export function formatPercent(fraction: number): string {
+    return new Intl.NumberFormat(LOCALE, { style: 'percent', maximumFractionDigits: 0 }).format(fraction)
+}
+
+/** "2027-01-05" -> "5 Jan". Built from the parts so the timezone can never shift the day. */
+export function formatDayLabel(isoDate: string): string {
+    const [year, month, day] = isoDate.split('-').map(Number)
+    return new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'short' }).format(new Date(year, month - 1, day))
+}

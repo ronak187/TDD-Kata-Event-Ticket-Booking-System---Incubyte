@@ -3,9 +3,15 @@ import { eventsApi } from '@/api/events.api'
 import type { EventInput, EventUpdateInput } from '@/api/types'
 
 /** Any change to events must refresh every events list (admin table and the public dashboard). */
+import { STATS_KEY } from './useAdminStats'
+
 function useRefreshEvents() {
     const queryClient = useQueryClient()
-    return () => queryClient.invalidateQueries({ queryKey: ['events'] })
+    return () =>
+        Promise.all([
+            queryClient.invalidateQueries({ queryKey: ['events'] }),
+            queryClient.invalidateQueries({ queryKey: STATS_KEY }),
+        ])
 }
 
 export function useCreateEvent() {

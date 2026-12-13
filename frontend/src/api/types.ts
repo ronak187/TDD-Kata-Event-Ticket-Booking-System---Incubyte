@@ -72,3 +72,58 @@ export interface Booking {
     can_cancel: boolean
     event: BookingEvent
 }
+
+export interface StatsTotals {
+    revenue: number
+    tickets_sold: number
+    confirmed_bookings: number
+    cancelled_bookings: number
+    cancellation_rate: number
+    upcoming_events: number
+    seats_available: number
+    sold_out_events: number
+}
+
+export interface DailyPoint {
+    date: string // YYYY-MM-DD (UTC)
+    bookings: number
+    tickets: number
+    revenue: number
+}
+
+export interface TopEvent {
+    id: number
+    code: string
+    name: string
+    category: string
+    tickets_sold: number
+    revenue: number
+}
+
+export interface CategoryRevenue {
+    category: string
+    revenue: number
+    tickets: number
+}
+
+export interface CapacityItem {
+    id: number
+    code: string
+    name: string
+    category: string
+    starts_at: string
+    tickets_sold: number
+    seats_available: number
+    capacity: number
+    fill_rate: number
+}
+
+export interface AdminStats {
+    generated_at: string
+    days: number
+    totals: StatsTotals
+    daily: DailyPoint[]
+    top_events: TopEvent[]
+    revenue_by_category: CategoryRevenue[]
+    upcoming_capacity: CapacityItem[]
+}
