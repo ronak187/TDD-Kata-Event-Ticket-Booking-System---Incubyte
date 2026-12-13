@@ -288,6 +288,62 @@ Missing or invalid token → `401`. Signed in without the needed role → `403`.
 
 <!-- TODO: capture these (a 1440px desktop window plus 390px mobile), save them in docs/screenshots/ with these names. -->
 
+<details>
+<summary>Click to expand screenshots</summary>
+
+<!-- paste your 48 <img> tags here -->
+<img src="screenshots/Screenshot (67).png" alt="Screenshot (67)" width="600" />
+<img src="screenshots/Screenshot (68).png" alt="Screenshot (68)" width="600" />
+<img src="screenshots/Screenshot (69).png" alt="Screenshot (69)" width="600" />
+<img src="screenshots/Screenshot (70).png" alt="Screenshot (70)" width="600" />
+<img src="screenshots/Screenshot (71).png" alt="Screenshot (71)" width="600" />
+<img src="screenshots/Screenshot (72).png" alt="Screenshot (72)" width="600" />
+<img src="screenshots/Screenshot (73).png" alt="Screenshot (73)" width="600" />
+<img src="screenshots/Screenshot (74).png" alt="Screenshot (74)" width="600" />
+<img src="screenshots/Screenshot (75).png" alt="Screenshot (75)" width="600" />
+<img src="screenshots/Screenshot (76).png" alt="Screenshot (76)" width="600" />
+<img src="screenshots/Screenshot (77).png" alt="Screenshot (77)" width="600" />
+<img src="screenshots/Screenshot (78).png" alt="Screenshot (78)" width="600" />
+<img src="screenshots/Screenshot (79).png" alt="Screenshot (79)" width="600" />
+<img src="screenshots/Screenshot (80).png" alt="Screenshot (80)" width="600" />
+<img src="screenshots/Screenshot (81).png" alt="Screenshot (81)" width="600" />
+<img src="screenshots/Screenshot (82).png" alt="Screenshot (82)" width="600" />
+<img src="screenshots/Screenshot (83).png" alt="Screenshot (83)" width="600" />
+<img src="screenshots/Screenshot (84).png" alt="Screenshot (84)" width="600" />
+<img src="screenshots/Screenshot (85).png" alt="Screenshot (85)" width="600" />
+<img src="screenshots/Screenshot (86).png" alt="Screenshot (86)" width="600" />
+<img src="screenshots/Screenshot (87).png" alt="Screenshot (87)" width="600" />
+<img src="screenshots/Screenshot (88).png" alt="Screenshot (88)" width="600" />
+<img src="screenshots/Screenshot (89).png" alt="Screenshot (89)" width="600" />
+<img src="screenshots/Screenshot (90).png" alt="Screenshot (90)" width="600" />
+<img src="screenshots/Screenshot (91).png" alt="Screenshot (91)" width="600" />
+<img src="screenshots/Screenshot (92).png" alt="Screenshot (92)" width="600" />
+<img src="screenshots/Screenshot (93).png" alt="Screenshot (93)" width="600" />
+<img src="screenshots/Screenshot (94).png" alt="Screenshot (94)" width="600" />
+<img src="screenshots/Screenshot (95).png" alt="Screenshot (95)" width="600" />
+<img src="screenshots/Screenshot (97).png" alt="Screenshot (97)" width="600" />
+<img src="screenshots/Screenshot (98).png" alt="Screenshot (98)" width="600" />
+<img src="screenshots/Screenshot (99).png" alt="Screenshot (99)" width="600" />
+<img src="screenshots/Screenshot (100).png" alt="Screenshot (100)" width="600" />
+<img src="screenshots/Screenshot (101).png" alt="Screenshot (101)" width="600" />
+<img src="screenshots/Screenshot (102).png" alt="Screenshot (102)" width="600" />
+<img src="screenshots/Screenshot (103).png" alt="Screenshot (103)" width="600" />
+<img src="screenshots/Screenshot (104).png" alt="Screenshot (104)" width="600" />
+<img src="screenshots/Screenshot (105).png" alt="Screenshot (105)" width="600" />
+<img src="screenshots/Screenshot (106).png" alt="Screenshot (106)" width="600" />
+<img src="screenshots/Screenshot (107).png" alt="Screenshot (107)" width="600" />
+<img src="screenshots/Screenshot (108).png" alt="Screenshot (108)" width="600" />
+<img src="screenshots/Screenshot (109).png" alt="Screenshot (109)" width="600" />
+<img src="screenshots/Screenshot (110).png" alt="Screenshot (110)" width="600" />
+<img src="screenshots/Screenshot (111).png" alt="Screenshot (111)" width="600" />
+<img src="screenshots/Screenshot (112).png" alt="Screenshot (112)" width="600" />
+<img src="screenshots/Screenshot (113).png" alt="Screenshot (113)" width="600" />
+<img src="screenshots/Screenshot (114).png" alt="Screenshot (114)" width="600" />
+<img src="screenshots/Screenshot (115).png" alt="Screenshot (115)" width="600" />
+
+</details>
+
+<!-- 
 | Screen | Image |
 |---|---|
 | Sign in | ![Sign in](docs/screenshots/login.png) |
@@ -301,8 +357,10 @@ Missing or invalid token → `401`. Signed in without the needed role → `403`.
 | Admin: events table | ![Admin table](docs/screenshots/admin-table.png) |
 | Admin: create / edit event | ![Admin form](docs/screenshots/admin-form.png) |
 | Mobile views | ![Mobile](docs/screenshots/mobile.png) |
+ -->
 
 ---
+
 
 ## Test-driven development
 
