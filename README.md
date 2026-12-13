@@ -3,7 +3,7 @@
 A full-stack event ticket booking platform, built for the **Incubyte TDD Kata**. Users browse upcoming events, search and filter them, book tickets and cancel bookings. Admins create, edit and delete events and add seats. The backend is a REST API with JWT authentication; the frontend is a dark, cinematic React single-page app.
 
 <p align="center">
-  <img src="docs/screenshots/events-dashboard.png" alt="Eventide events dashboard" width="900" />
+  <img src="screenshots/Screenshot (87).png" alt="Eventide events dashboard" width="900" />
 </p>
 
 <!-- TODO: add the screenshots listed in the "Screenshots" section, then delete this comment. -->
