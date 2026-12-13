@@ -54,3 +54,13 @@ from app.services.booking_service import BookingService
 
 def get_booking_service(db: Session = Depends(get_db)) -> BookingService:
     return BookingService(BookingRepository(db), EventRepository(db))
+
+
+## Stats
+
+from app.repositories.stats_repo import StatsRepository
+from app.services.stats_service import StatsService
+
+
+def get_stats_service(db: Session = Depends(get_db)) -> StatsService:
+    return StatsService(StatsRepository(db))
