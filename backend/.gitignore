@@ -1,5 +1,6 @@
 # Environment variables and secrets
 .env
+alembic.ini
 
 # Python bytecode and caches
 __pycache__/
