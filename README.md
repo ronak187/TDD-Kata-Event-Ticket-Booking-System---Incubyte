@@ -6,7 +6,6 @@ A full-stack event ticket booking platform, built for the **Incubyte TDD Kata**.
   <img src="docs/screenshots/events-dashboard.png" alt="Eventide events dashboard" width="900" />
 </p>
 
-<!-- TODO: add the screenshots listed in the "Screenshots" section, then delete this comment. -->
 
 ---
 
@@ -292,6 +291,7 @@ Missing or invalid token → `401`. Signed in without the needed role → `403`.
 <summary>Click to expand screenshots</summary>
 
 <!-- paste your 48 <img> tags here -->
+
 <img src="screenshots/Screenshot (67).png" alt="Screenshot (67)" width="600" />
 <img src="screenshots/Screenshot (68).png" alt="Screenshot (68)" width="600" />
 <img src="screenshots/Screenshot (69).png" alt="Screenshot (69)" width="600" />
@@ -472,9 +472,8 @@ It also needs supervision. Generated code can look finished while hiding problem
 
 ## Deployment
 
-<!-- TODO (optional, brownie points): add the live URL, for example the SPA on Vercel or Netlify and the API on Render, Railway or AWS. -->
 
-Live app: _not deployed yet_
+Live app: [http://13.60.58.44/](http://13.60.58.44/)
 
 ---
 
